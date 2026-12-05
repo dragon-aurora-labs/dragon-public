@@ -1,0 +1,16 @@
+---
+name: dragon3-tool-registry
+description: Resolve installed DRAGON tools and model capabilities before declaring tools unavailable, installing anything or claiming visual validation.
+---
+# Tool and capability routing
+Use this skill when selecting external tools, performing visual checks, or executing 3D, testing, security or performance work. The registry is $DRAGON_ROOT/V3/activation/tool-registry-v1.json. Read it only with existing permission for that exact external path. Its presence flags are an installation snapshot; recheck the selected path and version before use. Do not read unrelated directories or credentials.
+
+For glTF work, the installed CLI is $DRAGON_ROOT/V3/tools/npm/node_modules/@gltf-transform/cli/bin/cli.js. Invoke with node and explicit approved input/output paths. A missing PATH entry, global npm listing or npx result is not evidence that this CLI is absent. Do not use npx to fetch tools. Preserve the original GLB and animation; test decoded geometry and browser playback before claiming parity. Use only approved commands and workspace writes. Do not disable Blender Safe Mode or bypass MCP restrictions. The Blender get_addon_status tool currently has a reported missing-module failure; do not mask it or claim it passed.
+
+For Serena and Blender, confirm the MCP exists in the active workspace; connectivity in another workspace is not proof. Use the selected tool's actual results. Gitleaks and Trivy have tested directory/config checks; use dragon3-security-gate-automation for the approved scope. Registry entries are paths, not permission grants or guarantees of functioning tools.
+
+For visual work, determine whether the current model can inspect actual images from observed tool output. Seaglass Alpha Free failed image delivery in the 3D smoke test. If vision is unavailable, produce screenshot/render evidence and mark artistic QA BLOCKED or NOT TESTED; request human review or recommend a vision-capable model. Do not automatically switch models, invoke paid services, or send project images to external services without approval. Numeric checks are not visual approval.
+
+Use `dragon tool visual_gate.py --baseline <old.json> --candidate <new.json>` to reject a newer candidate that scores below the baseline. Its decision is advisory only; it never substitutes for human approval. Runtime capability map: `$DRAGON_ROOT/V3/activation/capability-map-v2.json`. RepoWiki 0.4.1 (`repowiki map --json`) provides zero-LLM dependency-ranked repo maps. Semgrep 1.177.0 on this machine needs `PYTHONUTF8=1` because of an unrelated broken editable `.pth` in system Python 3.10; without it, site import fails. Promptfoo 0.126.0 is installed but currently BLOCKED by a missing native libsql binding; do not claim an eval ran. SonarQube is not on PATH; no Sonar analysis is claimed.
+
+Use a bounded iteration budget agreed with the user for creative work. Start with a reference-driven design brief and low-resolution preview; get visual feedback before expensive final rendering. Keep a record of model name, observed tool calls, elapsed time, reported token counts if available, and acceptance criteria. Do not estimate token usage from generation speed and wall time alone. Separate technical PASS from commercial approval. This skill is guidance, not automatic enforcement or model routing.

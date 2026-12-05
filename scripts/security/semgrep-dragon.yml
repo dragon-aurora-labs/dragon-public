@@ -1,0 +1,26 @@
+rules:
+  - id: dragon-python-command-execution
+    languages: [python]
+    message: Review dynamic command execution; ensure shell=False and validated argv.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F(..., shell=True, ...)
+          - pattern: os.system(...)
+          - pattern: os.popen(...)
+  - id: dragon-python-dynamic-eval
+    languages: [python]
+    message: Review dynamic evaluation; it must not consume untrusted project text.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+  - id: dragon-python-unsafe-deserialization
+    languages: [python]
+    message: Review deserialization of untrusted data.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: pickle.load(...)
+          - pattern: yaml.load(..., Loader=yaml.Loader, ...)

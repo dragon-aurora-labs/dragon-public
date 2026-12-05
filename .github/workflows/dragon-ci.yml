@@ -1,0 +1,54 @@
+name: dragon-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, "mission/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: CLI, packaging and release-gate tests
+        run: python -m unittest tests.test_dragon_cli tests.test_release_gate -v
+      - name: Existing runtime suite
+        working-directory: V3/runtime
+        run: python -m unittest test_mission002 test_mission003 test_mission004 test_mission005 test_mission007 test_mission008 test_dragon
+      - name: Secret and documentation checks
+        run: |
+          python scripts/check_secrets.py
+          python scripts/check_docs.py
+      - name: Reproducible distribution and payload completeness
+        run: python scripts/verify_distribution.py
+      - name: Build wheel for installation
+        run: python scripts/build_wheel.py --out dist
+      - name: Fresh-venv wheel installation smoke
+        run: python scripts/ci_install_smoke.py dist/dragon_engineering-3.0.0-py3-none-any.whl
+      - name: Bootstrap install (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP "dragon-bin"
+          ./install.ps1 -BinDir $bin -Write
+          & (Join-Path $bin "dragon.cmd") --version
+          ./install.ps1 -BinDir $bin -Uninstall -Write
+      - name: Bootstrap install (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          export DRAGON_BIN_DIR="$RUNNER_TEMP/dragon-bin"
+          bash install.sh --write
+          "$DRAGON_BIN_DIR/dragon" --version
+          bash install.sh --uninstall --write
+      - name: Dependency check
+        run: python -m pip check

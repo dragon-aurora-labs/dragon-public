@@ -1,0 +1,44 @@
+{
+  "schema": "dragon-universal-state-schema/1",
+  "state_schema": "dragon3-checkpoint/1",
+  "location": "<project>/docs/dragon/checkpoint.json",
+  "lock": "<project>/docs/dragon/checkpoint.lock",
+  "write_mode": "exclusive cross-process lock + temp file + atomic os.replace",
+  "required": [
+    "schema", "revision", "objective", "milestone", "status",
+    "next_actions", "tests", "constraints", "updated_at"
+  ],
+  "optional": [
+    "completed", "blockers", "decisions", "files", "fingerprinted_at", "history",
+    "created_at", "project"
+  ],
+  "types": {
+    "schema": "string",
+    "revision": "integer >= 0",
+    "objective": "string",
+    "milestone": "string",
+    "status": "string",
+    "next_actions": "array[string]",
+    "tests": "array[string]",
+    "constraints": "array[string]",
+    "completed": "array[string]",
+    "blockers": "array[string]",
+    "decisions": "array[string]",
+    "files": "array[{path, sha256, bytes, mtime}]",
+    "history": "array[{revision, at, milestone, note}]"
+  },
+  "privacy": {
+    "no_credentials": true,
+    "no_transcripts": true,
+    "project_local": true,
+    "secret_screening": "dragon_checkpoint.py rejects common credential-like text"
+  },
+  "compatibility": {
+    "opencode": "native resume/save via universal CLI",
+    "codex": "AGENTS.md instruction + shell invocation; project .codex config trusted only",
+    "antigravity": "AGENTS.md/GEMINI.md rules + .agents skills",
+    "claude": "CLAUDE.md + .mcp.json + .claude skills (app absent)",
+    "gemini": "GEMINI.md + .gemini settings/skills (app absent)",
+    "cursor": ".cursor rules + .cursor/mcp.json"
+  }
+}

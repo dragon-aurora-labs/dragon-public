@@ -1,0 +1,1 @@
+{"checks":[{"id":"python-test","argv":["python","-m","pytest","-q"],"required":true,"timeout":180}]}

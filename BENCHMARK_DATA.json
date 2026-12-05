@@ -1,0 +1,115 @@
+{
+  "status": "internal technical preview; reported values, not independently reproduced",
+  "source": "User-supplied M001\u2013M008 reports, README draft and local scope inventory",
+  "small": {
+    "files": 40,
+    "standard": {
+      "input": 17386,
+      "output": 1889,
+      "reasoning": 574,
+      "non_cache": 19849,
+      "cache_read": 148096,
+      "cache_inclusive": 167945,
+      "tool_calls": 21,
+      "file_reads": 15,
+      "wall_s": 44.2,
+      "tests_pass": 3
+    },
+    "optimized": {
+      "input": 14893,
+      "output": 1202,
+      "reasoning": 721,
+      "non_cache": 16816,
+      "cache_read": 97920,
+      "cache_inclusive": 114736,
+      "tool_calls": 11,
+      "file_reads": 5,
+      "wall_s": 30.5,
+      "tests_pass": 3
+    }
+  },
+  "medium": {
+    "files": 149,
+    "standard": {
+      "input": 23801,
+      "output": 1715,
+      "reasoning": 1339,
+      "non_cache": 26855,
+      "cache_read": 103808,
+      "cache_inclusive": 130663,
+      "wall_s": 34.0,
+      "tests_pass": 3
+    },
+    "optimized": {
+      "input": 17893,
+      "output": 1636,
+      "reasoning": 1061,
+      "non_cache": 20590,
+      "cache_read": 137088,
+      "cache_inclusive": 157678,
+      "wall_s": 31.9,
+      "tests_pass": 3
+    }
+  },
+  "frontend": {
+    "before": {
+      "lighthouse": 47,
+      "lcp_s": 4.1,
+      "tbt_ms": 4610,
+      "accessibility": 100,
+      "cls": 0
+    },
+    "after": {
+      "lighthouse": 99,
+      "lcp_s": 0.9,
+      "tbt_ms": 140,
+      "accessibility": 100,
+      "cls": 0
+    },
+    "poster_bytes": 12978,
+    "animation_samples": 121
+  },
+  "asset": {
+    "before_bytes": 311044,
+    "after_bytes": 39524
+  },
+  "security": {
+    "audit_before": 11,
+    "audit_after": 0,
+    "permission_pass": 161,
+    "runtime_pass": 34
+  },
+  "footprint": {
+    "scopes": [
+      "runtime",
+      "universal",
+      "global"
+    ],
+    "files": 96,
+    "source_files": 27,
+    "nonempty_source_lines": 3674,
+    "python_lines": 3665,
+    "powershell_lines": 9,
+    "runtime_modules": 18,
+    "test_files": 7,
+    "docs": 67,
+    "mission_reports_separate": 75,
+    "bytes": 278857
+  },
+  "personal_investment_egp": 3500,
+  "duration_months_approx": 2,
+  "local_intelligence": {
+    "grasp_s": 0.58,
+    "embedding_dimensions": 768,
+    "retrieval_top1_pass": 3,
+    "retrieval_total": 3,
+    "context_bytes_range": [
+      660,
+      874
+    ],
+    "full_index_s": 46.9,
+    "incremental_index_s": 1.91,
+    "compact_visual_s": 18.25,
+    "long_visual_s": 138.53
+  }
+}
